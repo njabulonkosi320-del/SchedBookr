@@ -1,0 +1,6 @@
+{
+  "name": "SchedBookr",
+  "description": "Bookings without the back-and-forth. Appointment scheduling built for small service businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

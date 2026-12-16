@@ -1,0 +1,1187 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchedBookr — Bookings without the back-and-forth.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#14213D',
+        'emerald': '#16A085',
+        'emerald-deep': '#006B58',
+        'lavender': '#A5A4FA',
+        'soft-blue': '#80E5FF',
+        'pale-lavender': '#F1F2F9',
+        'off-white': '#F9FAFB',
+        'white': '#FFFFFF',
+        'charcoal': '#263238',
+        'primary': '#5B58EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#0D1B36',
+        'accent-cyan': '#0284C7',
+        'on-accent-cyan': '#131313',
+        'secondary': '#006B58',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6F7F3',
+        'on-secondary-container': '#00382D',
+        'tertiary': '#5655A5',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F1F2F9',
+        'on-tertiary-container': '#272574',
+        'surface': '#FFFFFF',
+        'on-surface': '#14213D',
+        'surface-container-low': '#F9FAFB',
+        'surface-container': '#F1F2F9',
+        'surface-container-high': '#E2E2EA',
+        'on-surface-variant': '#45464D',
+        'outline': '#E2E2EA',
+        'outline-strong': '#C5C6CE',
+        'success': '#006B58',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F7F3',
+        'on-success-container': '#00382D',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF4E5',
+        'on-warning-container': '#4D2B00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation (Modern Floating Pill Navbar) -->
+  <header class="fixed top-0 inset-x-0 z-40 pt-md px-lg lg:px-2xl pointer-events-none">
+    <div class="pointer-events-auto max-w-[1140px] mx-auto rounded-full bg-surface/95 border border-outline shadow-[0_10px_30px_-10px_rgba(20,33,61,0.08)] px-lg lg:px-xl h-[64px] flex items-center justify-between gap-lg">
+      <!-- Brand Logo (Official Two-Part White Symbol in Primary Navy Badge + Wordmark) -->
+      <a href="#" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-navy text-white shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <ellipse cx="14.2" cy="8.2" rx="5.2" ry="2.5" transform="rotate(38 14.2 8.2)" fill="#FFFFFF"></ellipse>
+            <ellipse cx="12" cy="16.5" rx="7.5" ry="3.7" fill="#FFFFFF"></ellipse>
+          </svg>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">SchedBookr</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-xs bg-surface-container-low/80 border border-outline rounded-full p-xs">
+        <a href="#features" class="px-lg py-xs rounded-full font-label text-label-md text-on-surface-variant hover:bg-surface hover:text-on-surface transition-colors duration-state-change">Features</a>
+        <a href="#how-it-works" class="px-lg py-xs rounded-full font-label text-label-md text-on-surface-variant hover:bg-surface hover:text-on-surface transition-colors duration-state-change">How it works</a>
+        <a href="#pricing" class="px-lg py-xs rounded-full font-label text-label-md text-on-surface-variant hover:bg-surface hover:text-on-surface transition-colors duration-state-change">Pricing</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden md:flex items-center gap-sm">
+        <!-- COMPONENT: button-tertiary -->
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-full bg-transparent text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Login</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_6px_18px_-4px_rgba(91,88,235,0.45)] transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Get Started Free</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline transition-colors duration-state-change hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobile-menu" hidden class="pointer-events-auto md:hidden max-w-[1140px] mx-auto mt-sm rounded-xl border border-outline bg-surface shadow-[0_16px_40px_-12px_rgba(20,33,61,0.12)] px-xl py-lg">
+      <nav aria-label="Mobile" class="flex flex-col gap-md">
+        <a href="#features" class="font-label text-label-lg text-on-surface py-xs">Features</a>
+        <a href="#how-it-works" class="font-label text-label-lg text-on-surface py-xs">How it works</a>
+        <a href="#pricing" class="font-label text-label-lg text-on-surface py-xs">Pricing</a>
+        <div class="pt-md border-t border-outline flex flex-col gap-sm">
+          <button type="button" class="w-full inline-flex items-center justify-center px-xl py-md rounded-full bg-surface text-on-surface border border-outline-strong font-label text-label-lg">
+            <span data-design-text-token="label-lg">Login</span>
+          </button>
+          <button type="button" class="w-full inline-flex items-center justify-center px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Get Started Free</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- 1. Hero Section -->
+    <section class="relative overflow-hidden bg-surface pt-[112px] pb-4xl lg:pt-[136px] lg:pb-4xl">
+      <!-- Soft lavender & soft-blue atmospheric wash + subtle faded grid -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[720px] bg-gradient-to-b from-pale-lavender/90 via-surface-container-low/70 to-surface" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-35" style="background-image: linear-gradient(to right, #E2E2EA 1px, transparent 1px), linear-gradient(to bottom, #E2E2EA 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 40%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 40%, transparent 100%);" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -top-20 left-[12%] w-[480px] h-[480px] rounded-full bg-lavender/25 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -top-12 right-[12%] w-[440px] h-[440px] rounded-full bg-soft-blue/25 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute top-[340px] left-1/2 -translate-x-1/2 w-[760px] h-[320px] rounded-full bg-gradient-to-r from-lavender/20 via-soft-blue/20 to-lavender/20 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative max-w-[1200px] mx-auto px-xl lg:px-2xl">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-xl">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-sm shadow-[0_4px_16px_-4px_rgba(20,33,61,0.06)]">
+            <span class="w-2 h-2 rounded-full bg-emerald" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Bookings without the back-and-forth.</span>
+          </span>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Your business. Your schedule. <span class="text-primary">Simplified.</span>
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+            Give your customers an easier way to book appointments while you spend less time managing schedules and more time growing your business.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-md pt-xs">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Get Started Free</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-surface text-on-surface border border-outline-strong font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">See How It Works</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Dashboard Preview with Ambient Glow & Floating Geometric Accents -->
+        <div class="relative mt-3xl lg:mt-4xl">
+          <!-- Ambient soft-lavender & blue aura behind dashboard -->
+          <div class="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-2xl bg-gradient-to-r from-lavender/25 via-soft-blue/20 to-lavender/25 blur-2xl" aria-hidden="true"></div>
+
+          <!-- Left floating pastel geometric accent -->
+          <svg class="pointer-events-none hidden lg:block absolute -left-10 top-14 z-10 w-20 h-20 drop-shadow-[0_12px_24px_rgba(165,164,250,0.35)]" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sched-prism-left" x1="10" y1="10" x2="86" y2="86" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#80E5FF" stop-opacity="0.92"></stop>
+                <stop offset="100%" stop-color="#A5A4FA" stop-opacity="0.92"></stop>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-14 48 48)">
+              <rect x="34" y="10" width="28" height="76" rx="14" fill="url(#sched-prism-left)"></rect>
+              <rect x="10" y="34" width="76" height="28" rx="14" fill="url(#sched-prism-left)" fill-opacity="0.82"></rect>
+            </g>
+          </svg>
+
+          <!-- Right floating pastel geometric accent -->
+          <svg class="pointer-events-none hidden lg:block absolute -right-10 bottom-12 z-10 w-24 h-24 drop-shadow-[0_14px_28px_rgba(128,229,255,0.35)]" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sched-prism-right" x1="16" y1="16" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A5A4FA" stop-opacity="0.92"></stop>
+                <stop offset="100%" stop-color="#80E5FF" stop-opacity="0.92"></stop>
+              </linearGradient>
+            </defs>
+            <ellipse cx="64" cy="38" rx="24" ry="12" transform="rotate(34 64 38)" fill="url(#sched-prism-right)"></ellipse>
+            <ellipse cx="52" cy="72" rx="34" ry="17" fill="url(#sched-prism-right)" fill-opacity="0.85"></ellipse>
+          </svg>
+
+          <div id="product-showcase" class="relative z-0 rounded-xl bg-surface border border-outline shadow-[0_24px_64px_-16px_rgba(20,33,61,0.08)] overflow-hidden">
+            <!-- Mock Browser Bar -->
+            <div class="px-xl py-md bg-surface-container-low border-b border-outline flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-outline-strong" aria-hidden="true"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-outline-strong" aria-hidden="true"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-outline-strong" aria-hidden="true"></span>
+              </div>
+              <div class="px-lg py-xs rounded-full bg-surface border border-outline font-mono text-mono-sm text-on-surface-variant">
+                app.schedbookr.com/dashboard
+              </div>
+              <div class="hidden sm:flex items-center gap-xs text-secondary font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span>Booking page live</span>
+              </div>
+            </div>
+
+            <!-- Dashboard Mockup Shell -->
+            <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] bg-surface">
+              <!-- Mock Sidebar -->
+              <aside class="hidden lg:flex flex-col justify-between border-r border-outline bg-surface-container-low p-lg">
+                <div class="flex flex-col gap-xl">
+                  <div class="flex items-center gap-sm px-sm">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-primary-navy text-white">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <ellipse cx="14.2" cy="8.2" rx="5.2" ry="2.5" transform="rotate(38 14.2 8.2)" fill="#FFFFFF"></ellipse>
+                        <ellipse cx="12" cy="16.5" rx="7.5" ry="3.7" fill="#FFFFFF"></ellipse>
+                      </svg>
+                    </span>
+                    <span class="font-headline text-label-lg text-on-surface">Kloof St. Studio</span>
+                  </div>
+
+                  <div class="flex flex-col gap-xs">
+                    <div class="flex items-center justify-between px-md py-sm rounded-DEFAULT bg-surface border border-outline text-on-surface font-label text-label-md">
+                      <span class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">dashboard</span>
+                        <span>Overview</span>
+                      </span>
+                    </div>
+                    <div class="flex items-center justify-between px-md py-sm rounded-DEFAULT text-on-surface-variant font-label text-label-md">
+                      <span class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_note</span>
+                        <span>Appointments</span>
+                      </span>
+                      <span class="px-sm py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-sm tabular-nums">6</span>
+                    </div>
+                    <div class="flex items-center gap-sm px-md py-sm rounded-DEFAULT text-on-surface-variant font-label text-label-md">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">design_services</span>
+                      <span>Services</span>
+                    </div>
+                    <div class="flex items-center gap-sm px-md py-sm rounded-DEFAULT text-on-surface-variant font-label text-label-md">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                      <span>Availability</span>
+                    </div>
+                    <div class="flex items-center gap-sm px-md py-sm rounded-DEFAULT text-on-surface-variant font-label text-label-md">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">language</span>
+                      <span>Booking Page</span>
+                    </div>
+                    <div class="flex items-center gap-sm px-md py-sm rounded-DEFAULT text-on-surface-variant font-label text-label-md">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+                      <span>Settings</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-md bg-surface border border-outline p-md flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant">Public link</span>
+                  <span class="font-mono text-mono-sm text-on-surface truncate">schedbookr.com/kloofstreet</span>
+                </div>
+              </aside>
+
+              <!-- Mock Main Content -->
+              <div class="p-xl lg:p-2xl flex flex-col gap-xl">
+                <!-- Mock Header -->
+                <div class="flex flex-wrap items-center justify-between gap-md">
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface-variant">Monday, Dec 14 · Cape Town</p>
+                    <h2 class="font-headline text-headline-sm text-on-surface">Welcome back, Thabo</h2>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <span class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-surface border border-outline-strong font-label text-label-md text-on-surface">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                      <span>View Booking Page</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-md">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                      <span>Add Service</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- 4 Key Booking Stats -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-md">
+                  <div class="rounded-md bg-surface-container-low border border-outline p-lg flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant">Today&#39;s appointments</span>
+                    <span class="font-headline text-headline-md text-on-surface tabular-nums">6</span>
+                  </div>
+                  <div class="rounded-md bg-surface-container-low border border-outline p-lg flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant">Upcoming appointments</span>
+                    <span class="font-headline text-headline-md text-on-surface tabular-nums">19</span>
+                  </div>
+                  <div class="rounded-md bg-surface-container-low border border-outline p-lg flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant">Total bookings</span>
+                    <span class="font-headline text-headline-md text-on-surface tabular-nums">312</span>
+                  </div>
+                  <div class="rounded-md bg-surface-container-low border border-outline p-lg flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant">Completed appointments</span>
+                    <span class="font-headline text-headline-md text-secondary tabular-nums">287</span>
+                  </div>
+                </div>
+
+                <!-- Today's Appointment List & Management -->
+                <div class="rounded-lg border border-outline bg-surface overflow-hidden">
+                  <div class="px-lg py-md bg-surface-container-low border-b border-outline flex flex-wrap items-center justify-between gap-md">
+                    <div class="flex items-center gap-md">
+                      <span class="font-title text-title-md text-on-surface">Today&#39;s schedule</span>
+                      <span class="px-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">6 booked</span>
+                    </div>
+                    <div class="flex items-center gap-xs bg-surface border border-outline rounded-full p-xs">
+                      <span class="px-md py-xs rounded-full bg-primary/10 text-primary font-label text-label-sm">Today</span>
+                      <span class="px-md py-xs rounded-full text-on-surface-variant font-label text-label-sm">Upcoming</span>
+                      <span class="px-md py-xs rounded-full text-on-surface-variant font-label text-label-sm">Past</span>
+                    </div>
+                  </div>
+
+                  <div class="divide-y divide-outline">
+                    <div class="px-lg py-md flex flex-wrap items-center justify-between gap-md">
+                      <div class="flex items-center gap-md min-w-[200px]">
+                        <span class="w-9 h-9 rounded-full bg-pale-lavender text-on-tertiary-container font-label text-label-md flex items-center justify-center shrink-0">LM</span>
+                        <div>
+                          <p class="font-title text-title-md text-on-surface">Lindiwe Mokoena</p>
+                          <p class="font-body text-body-sm text-on-surface-variant">Signature Fade &amp; Beard · 45 min · R350</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-lg">
+                        <span class="font-mono text-mono-sm text-on-surface tabular-nums">09:30 AM</span>
+                        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                          <span>Confirmed</span>
+                        </span>
+                        <span class="hidden sm:inline-flex px-md py-xs rounded-full border border-outline text-on-surface-variant font-label text-label-sm">Mark Completed</span>
+                      </div>
+                    </div>
+
+                    <div class="px-lg py-md flex flex-wrap items-center justify-between gap-md">
+                      <div class="flex items-center gap-md min-w-[200px]">
+                        <span class="w-9 h-9 rounded-full bg-success-container text-on-success-container font-label text-label-md flex items-center justify-center shrink-0">PV</span>
+                        <div>
+                          <p class="font-title text-title-md text-on-surface">Pieter van der Merwe</p>
+                          <p class="font-body text-body-sm text-on-surface-variant">Cut &amp; Styling · 60 min · R450</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-lg">
+                        <span class="font-mono text-mono-sm text-on-surface tabular-nums">11:00 AM</span>
+                        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                          <span>Upcoming</span>
+                        </span>
+                        <span class="hidden sm:inline-flex px-md py-xs rounded-full border border-outline text-on-surface-variant font-label text-label-sm">Cancel</span>
+                      </div>
+                    </div>
+
+                    <div class="px-lg py-md flex flex-wrap items-center justify-between gap-md">
+                      <div class="flex items-center gap-md min-w-[200px]">
+                        <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">ZK</span>
+                        <div>
+                          <p class="font-title text-title-md text-on-surface">Zanele Khumalo</p>
+                          <p class="font-body text-body-sm text-on-surface-variant">Gel Manicure · 45 min · R320</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-lg">
+                        <span class="font-mono text-mono-sm text-on-surface tabular-nums">01:30 PM</span>
+                        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                          <span>Confirmed</span>
+                        </span>
+                        <span class="hidden sm:inline-flex px-md py-xs rounded-full border border-outline text-on-surface-variant font-label text-label-sm">Cancel</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Target Businesses Strip -->
+        <div class="mt-2xl flex flex-wrap items-center justify-center gap-x-xl gap-y-sm text-on-surface-variant">
+          <span class="font-label text-label-sm">Trusted across Cape Town, Johannesburg &amp; Durban</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-label text-label-md text-on-surface">Barbershops</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-label text-label-md text-on-surface">Hair salons</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-label text-label-md text-on-surface">Beauty studios</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-label text-label-md text-on-surface">Nail technicians</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-label text-label-md text-on-surface">Consultants</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-label text-label-md text-on-surface">Personal trainers</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Features Bento Showcase (2-column visual cards like reference screenshot) -->
+    <section id="features" class="py-3xl lg:py-section bg-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-xl lg:px-2xl">
+        <div class="max-w-2xl mx-auto text-center mb-3xl">
+          <p class="font-label text-label-sm tracking-widest uppercase text-on-surface-variant mb-sm">Features</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance mb-md">
+            Everything you need for <span class="text-accent-cyan">effortless booking</span>
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-surface-variant text-pretty">
+            Focused tools built specifically for appointment-based businesses—nothing bloated, nothing unnecessary.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+          <!-- Feature 1: Online appointment booking -->
+          <article class="rounded-xl bg-surface border border-outline p-xl text-center flex flex-col items-center gap-md h-full">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="iso-grad-1" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#5B58EB"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M18 28L40 16L62 28V52L40 64L18 52V28Z" stroke="url(#iso-grad-1)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M18 28L40 40L62 28M40 40V64" stroke="url(#iso-grad-1)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M29 22L51 34" stroke="url(#iso-grad-1)" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Online booking</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Customers pick open slots 24/7 from phone or desktop with no sign-up required.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 2: Appointment management -->
+          <article class="rounded-xl bg-surface border border-outline p-xl text-center flex flex-col items-center gap-md h-full">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="iso-grad-2" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#5B58EB"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M40 14L62 26L40 38L18 26L40 14Z" stroke="url(#iso-grad-2)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M18 39L40 51L62 39" stroke="url(#iso-grad-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M18 52L40 64L62 52" stroke="url(#iso-grad-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Appointment management</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Filter today&#39;s, upcoming, and past bookings, mark completed, or cancel in one tap.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 3: Service management -->
+          <article class="rounded-xl bg-surface border border-outline p-xl text-center flex flex-col items-center gap-md h-full">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="iso-grad-3" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#5B58EB"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M26 24L40 16L54 24V40L40 48L26 40V24Z" stroke="url(#iso-grad-3)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M16 44L28 37L40 44V58L28 65L16 58V44Z" stroke="url(#iso-grad-3)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M40 44L52 37L64 44V58L52 65L40 58V44Z" stroke="url(#iso-grad-3)" stroke-width="1.6" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Service management</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Add services with clear descriptions, flexible currency pricing, and durations.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 4: Availability management -->
+          <article class="rounded-xl bg-surface border border-outline p-xl text-center flex flex-col items-center gap-md h-full">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="iso-grad-4" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#5B58EB"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M20 26L34 18L48 26V54L34 62L20 54V26Z" stroke="url(#iso-grad-4)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M48 34L60 27V55L48 62" stroke="url(#iso-grad-4)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M34 34V46L42 50" stroke="url(#iso-grad-4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Availability control</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Set weekly opening hours, closed days, blocked dates, and unavailable break periods.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 5: Custom business booking pages -->
+          <article class="rounded-xl bg-surface border border-outline p-xl text-center flex flex-col items-center gap-md h-full">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="iso-grad-5" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#5B58EB"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M18 24L40 13L62 24V48L40 59L18 48V24Z" stroke="url(#iso-grad-5)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M30 40L40 34L50 40V52L40 58L30 52V40Z" stroke="url(#iso-grad-5)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M18 24L40 35L62 24" stroke="url(#iso-grad-5)" stroke-width="1.6" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Custom booking pages</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Showcase your logo, business bio, and service menu on a clean, mobile-ready page.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 6: Simple booking links -->
+          <article class="rounded-xl bg-surface border border-outline p-xl text-center flex flex-col items-center gap-md h-full">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="iso-grad-6" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#5B58EB"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M22 26H52V56" stroke="url(#iso-grad-6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M52 26L20 58" stroke="url(#iso-grad-6)" stroke-width="1.6" stroke-linecap="round"></path>
+              <path d="M16 32L28 20H58V50L46 62H16V32Z" stroke="url(#iso-grad-6)" stroke-width="1.6" stroke-linejoin="round" stroke-opacity="0.45"></path>
+            </svg>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Simple booking links</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Copy your public link in one tap and share it on WhatsApp, Instagram, or Google Maps.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Problem & Solution Section -->
+    <section class="py-3xl lg:py-section bg-surface">
+      <div class="max-w-[1200px] mx-auto px-xl lg:px-2xl">
+        <div class="max-w-2xl mx-auto text-center mb-3xl">
+          <p class="font-label text-label-sm tracking-widest uppercase text-on-surface-variant mb-sm">Why SchedBookr</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance mb-md">
+            Stop trading messages just to <span class="text-primary">confirm one slot</span>
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-surface-variant text-pretty">
+            Small service businesses lose hours every week to manual scheduling. SchedBookr replaces the back-and-forth with one link.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <article class="rounded-xl bg-surface-container-low border border-outline p-xl text-center flex flex-col items-center justify-between gap-md h-full">
+            <div class="flex flex-col items-center gap-md">
+              <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="why-iso-1" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8"></stop>
+                    <stop offset="100%" stop-color="#5B58EB"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M16 24L40 13L64 24V46L40 57L28 51L18 59V46L16 45V24Z" stroke="url(#why-iso-1)" stroke-width="1.6" stroke-linejoin="round"></path>
+                <path d="M28 29H52M28 38H44" stroke="url(#why-iso-1)" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Endless booking messages</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Clients WhatsApp, DM, and call at all hours asking what times are open.
+                </p>
+              </div>
+            </div>
+            <div class="w-full pt-md border-t border-outline flex items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">check_circle</span>
+              <p class="font-body text-body-sm text-on-surface">Live self-booking in under a minute.</p>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-surface-container-low border border-outline p-xl text-center flex flex-col items-center justify-between gap-md h-full">
+            <div class="flex flex-col items-center gap-md">
+              <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="why-iso-2" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8"></stop>
+                    <stop offset="100%" stop-color="#5B58EB"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M18 28L34 19L50 28V46L34 55L18 46V28Z" stroke="url(#why-iso-2)" stroke-width="1.6" stroke-linejoin="round"></path>
+                <path d="M30 34L46 25L62 34V52L46 61L30 52V34Z" stroke="url(#why-iso-2)" stroke-width="1.6" stroke-linejoin="round"></path>
+              </svg>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Scheduling conflicts</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Paper books and spreadsheets lead to double-booked chairs and awkward reschedules.
+                </p>
+              </div>
+            </div>
+            <div class="w-full pt-md border-t border-outline flex items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">check_circle</span>
+              <p class="font-body text-body-sm text-on-surface">Booked slots and closed days lock automatically.</p>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-surface-container-low border border-outline p-xl text-center flex flex-col items-center justify-between gap-md h-full">
+            <div class="flex flex-col items-center gap-md">
+              <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="why-iso-3" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8"></stop>
+                    <stop offset="100%" stop-color="#5B58EB"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M22 20H58L44 40L58 60H22L36 40L22 20Z" stroke="url(#why-iso-3)" stroke-width="1.6" stroke-linejoin="round"></path>
+                <path d="M28 52H52" stroke="url(#why-iso-3)" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manual admin work</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-balance">
+                  Updating prices and checking your week eats into client time.
+                </p>
+              </div>
+            </div>
+            <div class="w-full pt-md border-t border-outline flex items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">check_circle</span>
+              <p class="font-body text-body-sm text-on-surface">Manage services and hours from one dashboard.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works Section (Compact Centered Step Cards with Isometric Line-Art) -->
+    <section id="how-it-works" class="py-3xl lg:py-section bg-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-xl lg:px-2xl">
+        <div class="max-w-2xl mx-auto text-center mb-3xl">
+          <p class="font-label text-label-sm tracking-widest uppercase text-on-surface-variant mb-sm">How it works</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance mb-md">
+            Explore our <span class="text-accent-cyan">simple, easy</span> process
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-surface-variant text-pretty">
+            Go from sign-up to your first online appointment in minutes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <article class="rounded-xl bg-surface border border-outline p-xl text-center flex flex-col items-center gap-md h-full">
+            <span class="px-md py-xs rounded-full bg-surface-container-low border border-outline font-label text-label-sm text-on-surface-variant">Step 1</span>
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="how-iso-1" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#5B58EB"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M22 26H52V56" stroke="url(#how-iso-1)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M52 26L20 58" stroke="url(#how-iso-1)" stroke-width="1.6" stroke-linecap="round"></path>
+              <path d="M16 32L28 20H58V50L46 62H16V32Z" stroke="url(#how-iso-1)" stroke-width="1.6" stroke-linejoin="round" stroke-opacity="0.45"></path>
+            </svg>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Set up your business</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Add your business name, services, pricing, durations, and weekly opening hours.
+              </p>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-surface border border-outline p-xl text-center flex flex-col items-center gap-md h-full">
+            <span class="px-md py-xs rounded-full bg-surface-container-low border border-outline font-label text-label-sm text-on-surface-variant">Step 2</span>
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="how-iso-2" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#5B58EB"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M18 24L40 13L62 24V48L40 59L18 48V24Z" stroke="url(#how-iso-2)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M30 40L40 34L50 40V52L40 58L30 52V40Z" stroke="url(#how-iso-2)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M18 24L40 35L62 24" stroke="url(#how-iso-2)" stroke-width="1.6" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Share your booking link</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Copy your custom link and add it to your WhatsApp, Instagram bio, or website.
+              </p>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-surface border border-outline p-xl text-center flex flex-col items-center gap-md h-full">
+            <span class="px-md py-xs rounded-full bg-surface-container-low border border-outline font-label text-label-sm text-on-surface-variant">Step 3</span>
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="how-iso-3" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#5B58EB"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M40 14L62 26L40 38L18 26L40 14Z" stroke="url(#how-iso-3)" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M18 39L40 51L62 39" stroke="url(#how-iso-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M18 52L40 64L62 52" stroke="url(#how-iso-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Start receiving bookings</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Customers pick a service and time slot, and every confirmed booking lands on your schedule.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Customer Booking Experience Showcase -->
+    <section class="py-3xl lg:py-section bg-surface">
+      <div class="max-w-[1200px] mx-auto px-xl lg:px-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-5 flex flex-col gap-xl">
+            <p class="font-label text-label-sm tracking-widest uppercase text-on-surface-variant">Customer experience</p>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              A booking flow your customers will <span class="text-primary">actually enjoy</span>
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-surface-variant text-pretty">
+              No sign-ups, no passwords, and no pinch-to-zoom. Every public booking page is built mobile-first so clients can book in four clear steps.
+            </p>
+            <ul class="flex flex-col gap-md">
+              <li class="flex items-start gap-md">
+                <span class="material-symbols-outlined text-[20px] text-secondary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-on-surface">Clear service prices, durations, and descriptions upfront</span>
+              </li>
+              <li class="flex items-start gap-md">
+                <span class="material-symbols-outlined text-[20px] text-secondary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-on-surface">Touch-friendly date and open time slot picker</span>
+              </li>
+              <li class="flex items-start gap-md">
+                <span class="material-symbols-outlined text-[20px] text-secondary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-on-surface">Guest checkout with instant booking confirmation</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Mobile-Friendly Booking Interface Mockup -->
+          <div class="lg:col-span-7 flex justify-center">
+            <div class="w-full max-w-[400px] rounded-2xl bg-surface border border-outline-strong p-lg shadow-[0_24px_64px_-16px_rgba(20,33,61,0.10)]">
+              <!-- Mobile Header: Business Profile -->
+              <div class="pb-lg border-b border-outline flex items-center gap-md">
+                <span class="w-11 h-11 rounded-full bg-primary-navy text-white font-headline text-title-md flex items-center justify-center shrink-0">KS</span>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Kloof Street Grooming</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Cape Town, ZA · No account needed</p>
+                </div>
+              </div>
+
+              <!-- Step 1: Service Selected -->
+              <div class="py-lg border-b border-outline flex flex-col gap-sm">
+                <span class="font-label text-label-sm text-on-surface-variant">1. Service</span>
+                <div class="rounded-md bg-surface-container-low border border-primary p-md flex items-center justify-between gap-sm">
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Signature Haircut &amp; Beard</p>
+                    <p class="font-body text-body-sm text-on-surface-variant tabular-nums">45 min</p>
+                  </div>
+                  <span class="font-title text-title-md text-primary tabular-nums">R350</span>
+                </div>
+              </div>
+
+              <!-- Step 2: Date & Time Slots -->
+              <div class="py-lg border-b border-outline flex flex-col gap-md">
+                <span class="font-label text-label-sm text-on-surface-variant">2. Date &amp; time</span>
+                <div class="grid grid-cols-4 gap-sm text-center">
+                  <div class="rounded-md border border-outline py-sm">
+                    <p class="font-label text-label-sm text-on-surface-variant">Mon</p>
+                    <p class="font-title text-title-md text-on-surface tabular-nums">14</p>
+                  </div>
+                  <div class="rounded-md bg-primary text-on-primary py-sm">
+                    <p class="font-label text-label-sm">Tue</p>
+                    <p class="font-title text-title-md tabular-nums">15</p>
+                  </div>
+                  <div class="rounded-md border border-outline py-sm">
+                    <p class="font-label text-label-sm text-on-surface-variant">Wed</p>
+                    <p class="font-title text-title-md text-on-surface tabular-nums">16</p>
+                  </div>
+                  <div class="rounded-md border border-outline py-sm">
+                    <p class="font-label text-label-sm text-on-surface-variant">Thu</p>
+                    <p class="font-title text-title-md text-on-surface tabular-nums">17</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-sm">
+                  <span class="py-sm px-sm rounded-md border border-outline text-center font-label text-label-sm text-on-surface tabular-nums">09:30</span>
+                  <span class="py-sm px-sm rounded-md bg-secondary text-on-secondary text-center font-label text-label-sm tabular-nums">10:30</span>
+                  <span class="py-sm px-sm rounded-md border border-outline text-center font-label text-label-sm text-on-surface tabular-nums">13:00</span>
+                </div>
+              </div>
+
+              <!-- Step 3: Customer Details -->
+              <div class="py-lg border-b border-outline flex flex-col gap-sm">
+                <span class="font-label text-label-sm text-on-surface-variant">3. Your details</span>
+                <div class="grid grid-cols-2 gap-sm">
+                  <div class="rounded-md bg-surface-container-low border border-outline px-md py-sm font-body text-body-sm text-on-surface">
+                    Sipho Ndlovu
+                  </div>
+                  <div class="rounded-md bg-surface-container-low border border-outline px-md py-sm font-body text-body-sm text-on-surface tabular-nums">
+                    +27 82 555 0148
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4: Booking Confirmation -->
+              <div class="pt-lg flex flex-col gap-md">
+                <div class="rounded-md bg-success-container p-md flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">verified</span>
+                  <span class="font-label text-label-sm text-on-success-container tabular-nums">Confirmed for Tue, 15 Dec at 10:30</span>
+                </div>
+                <button type="button" class="w-full py-md rounded-full bg-primary text-on-primary font-label text-label-lg">
+                  Confirm Appointment
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Pricing Section (Horizontal Stacked Plan Rows like Screenshot) -->
+    <section id="pricing" class="py-3xl lg:py-section bg-surface-container-low">
+      <div class="max-w-4xl mx-auto px-xl lg:px-2xl">
+        <div class="max-w-2xl mx-auto text-center mb-2xl">
+          <p class="font-label text-label-sm tracking-widest uppercase text-on-surface-variant mb-sm">Pricing</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance mb-md">
+            Explore our <span class="text-accent-cyan">simple plans</span>
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-surface-variant text-pretty">
+            Start free in South African Rand (ZAR). Currency adapts flexibly as you expand to other countries.
+          </p>
+          <div class="mt-lg inline-flex items-center gap-xs rounded-full bg-surface border border-outline p-xs">
+            <span class="px-lg py-xs rounded-full bg-primary/10 text-primary font-label text-label-sm">Monthly</span>
+            <span class="px-lg py-xs rounded-full text-on-surface-variant font-label text-label-sm">Annual</span>
+            <span class="px-md py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">ZAR (R)</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-lg">
+          <!-- Free Plan Row -->
+          <article class="rounded-xl bg-surface border border-outline p-xl lg:p-2xl grid grid-cols-1 md:grid-cols-12 gap-xl items-center">
+            <div class="md:col-span-4 flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Free</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">For solo providers getting started</p>
+            </div>
+            <ul class="md:col-span-5 grid grid-cols-1 gap-xs">
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Up to 3 active services</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Custom public booking link</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Weekly operating hours</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Guest booking (no client login)</span>
+              </li>
+            </ul>
+            <div class="md:col-span-3 flex flex-col md:items-end gap-md">
+              <div class="flex items-baseline gap-xs">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">R0</span>
+                <span class="font-body text-body-sm text-on-surface-variant">/ month</span>
+              </div>
+              <button type="button" class="w-full md:w-auto inline-flex items-center justify-center px-xl py-sm rounded-full bg-surface text-on-surface border border-outline-strong font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low">
+                <span data-design-text-token="label-lg">Get Started Free</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Starter Plan Row -->
+          <article class="rounded-xl bg-surface border-2 border-primary p-xl lg:p-2xl grid grid-cols-1 md:grid-cols-12 gap-xl items-center shadow-[0_16px_40px_-12px_rgba(91,88,235,0.12)]">
+            <div class="md:col-span-4 flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Starter</h3>
+                <span class="px-md py-0.5 rounded-full bg-primary/10 text-primary font-label text-label-sm">Popular</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">For busy independent professionals</p>
+            </div>
+            <ul class="md:col-span-5 grid grid-cols-1 gap-xs">
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Unlimited services &amp; categories</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Blocked dates &amp; break periods</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Custom business logo &amp; profile</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Flexible country currency support</span>
+              </li>
+            </ul>
+            <div class="md:col-span-3 flex flex-col md:items-end gap-md">
+              <div class="flex items-baseline gap-xs">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">R299</span>
+                <span class="font-body text-body-sm text-on-surface-variant">/ month</span>
+              </div>
+              <button type="button" class="w-full md:w-auto inline-flex items-center justify-center px-xl py-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">Get Started Free</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Pro Plan Row -->
+          <article class="rounded-xl bg-surface border border-outline p-xl lg:p-2xl grid grid-cols-1 md:grid-cols-12 gap-xl items-center">
+            <div class="md:col-span-4 flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Pro</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">For established shops and studios</p>
+            </div>
+            <ul class="md:col-span-5 grid grid-cols-1 gap-xs">
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Everything in Starter</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Multiple staff schedules</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Custom booking page domain</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check</span>
+                <span>Priority support</span>
+              </li>
+            </ul>
+            <div class="md:col-span-3 flex flex-col md:items-end gap-md">
+              <div class="flex items-baseline gap-xs">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">R599</span>
+                <span class="font-body text-body-sm text-on-surface-variant">/ month</span>
+              </div>
+              <button type="button" class="w-full md:w-auto inline-flex items-center justify-center px-xl py-sm rounded-full bg-surface text-on-surface border border-outline-strong font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low">
+                <span data-design-text-token="label-lg">Get Started Free</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ Section -->
+    <section class="py-3xl lg:py-section bg-surface">
+      <div class="max-w-3xl mx-auto px-xl lg:px-2xl">
+        <div class="text-center mb-3xl">
+          <p class="font-label text-label-sm tracking-widest uppercase text-on-surface-variant mb-sm">FAQ</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance mb-md">
+            Common questions about <span class="text-accent-cyan">SchedBookr</span>
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-surface-variant">
+            Quick answers about setting up your schedule, sharing links, and supported currencies.
+          </p>
+        </div>
+
+        <!-- COMPONENT: accordion-group -->
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-md">
+          <details name="faq-group" open class="group rounded-lg bg-surface border border-outline px-xl py-lg transition-colors duration-state-change ease-state-change hover:border-outline-strong">
+            <summary class="flex items-center justify-between gap-md cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">How does SchedBookr work?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Add your business profile, services, and weekly hours in the dashboard. SchedBookr generates a clean public booking page where customers pick a service and open time slot, and every confirmed booking appears in your schedule automatically.
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-lg bg-surface border border-outline px-xl py-lg transition-colors duration-state-change ease-state-change hover:border-outline-strong">
+            <summary class="flex items-center justify-between gap-md cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Do customers need accounts to book an appointment?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                No. Customers never need to register or log in. They select a service, pick a date and time, enter their contact details, and receive immediate confirmation.
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-lg bg-surface border border-outline px-xl py-lg transition-colors duration-state-change ease-state-change hover:border-outline-strong">
+            <summary class="flex items-center justify-between gap-md cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">How do businesses share their booking links?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Copy your unique booking link from the Booking Page tab in one click and paste it into your WhatsApp profile, Instagram bio, Google Business listing, or website.
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-lg bg-surface border border-outline px-xl py-lg transition-colors duration-state-change ease-state-change hover:border-outline-strong">
+            <summary class="flex items-center justify-between gap-md cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Can businesses manage their services and currencies?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Yes. You can add, edit, pause, or remove services anytime—including prices in South African Rand (ZAR) or other country currencies as your business expands.
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-lg bg-surface border border-outline px-xl py-lg transition-colors duration-state-change ease-state-change hover:border-outline-strong">
+            <summary class="flex items-center justify-between gap-md cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">How does appointment availability work?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Set your regular weekly opening and closing times, mark closed days, and block off specific dates or break periods. Only truly open slots are shown to customers.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Final CTA Section (Periwinkle-Lavender Gradient matching Screenshot) -->
+    <section class="bg-gradient-to-b from-tertiary via-primary to-primary text-on-primary py-3xl lg:py-4xl">
+      <div class="max-w-[1200px] mx-auto px-xl lg:px-2xl text-center flex flex-col items-center gap-lg">
+        <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-on-primary text-balance max-w-2xl">
+          Ready to make booking easier?
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-primary max-w-xl text-pretty">
+          Give your customers a simpler way to book and give yourself more time to focus on your business.
+        </p>
+        <div class="pt-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-2xl py-md rounded-full bg-surface text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Get Started Free</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. Footer (Matching Periwinkle-Indigo Brand Footer with Official White Two-Part Logo) -->
+  <footer class="bg-primary text-on-primary border-t border-white/15">
+    <div class="max-w-[1200px] mx-auto px-xl lg:px-2xl py-3xl lg:py-4xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2xl pb-2xl border-b border-white/15">
+        <div class="md:col-span-5 flex flex-col gap-md">
+          <a href="#" class="inline-flex items-center gap-md w-fit">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-white/15">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <ellipse cx="14.2" cy="8.2" rx="5.2" ry="2.5" transform="rotate(38 14.2 8.2)" fill="#FFFFFF"></ellipse>
+                <ellipse cx="12" cy="16.5" rx="7.5" ry="3.7" fill="#FFFFFF"></ellipse>
+              </svg>
+            </span>
+            <span class="font-headline text-title-lg text-white">SchedBookr</span>
+          </a>
+          <p class="font-body text-body-sm text-white max-w-xs">
+            Bookings without the back-and-forth. Appointment scheduling built for small service businesses in South Africa and beyond.
+          </p>
+        </div>
+
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-xl">
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-md text-white">Product</span>
+            <a href="#product-showcase" class="font-body text-body-sm text-white hover:underline">Product overview</a>
+            <a href="#features" class="font-body text-body-sm text-white hover:underline">Features</a>
+            <a href="#pricing" class="font-body text-body-sm text-white hover:underline">Pricing</a>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-md text-white">Support</span>
+            <a href="#how-it-works" class="font-body text-body-sm text-white hover:underline">How it works</a>
+            <a href="mailto:hello@schedbookr.com" class="font-body text-body-sm text-white hover:underline">Contact</a>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-md text-white">Legal</span>
+            <a href="#privacy" class="font-body text-body-sm text-white hover:underline">Privacy Policy</a>
+            <a href="#terms" class="font-body text-body-sm text-white hover:underline">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-xl flex flex-wrap items-center justify-between gap-md">
+        <p class="font-body text-body-sm text-white">© 2026 SchedBookr. All rights reserved.</p>
+        <p class="font-body text-body-sm text-white">Bookings without the back-and-forth.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          var isHidden = menu.hasAttribute('hidden');
+          if (isHidden) {
+            menu.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

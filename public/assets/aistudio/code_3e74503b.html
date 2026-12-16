@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchedBookr — Book with Kloof Street Grooming</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#14213D',
+        'emerald': '#16A085',
+        'emerald-deep': '#006B58',
+        'lavender': '#A5A4FA',
+        'soft-blue': '#80E5FF',
+        'pale-lavender': '#F1F2F9',
+        'off-white': '#F9FAFB',
+        'white': '#FFFFFF',
+        'charcoal': '#263238',
+        'primary': '#5B58EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#0D1B36',
+        'accent-cyan': '#0284C7',
+        'on-accent-cyan': '#131313',
+        'secondary': '#006B58',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6F7F3',
+        'on-secondary-container': '#00382D',
+        'tertiary': '#5655A5',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F1F2F9',
+        'on-tertiary-container': '#272574',
+        'surface': '#FFFFFF',
+        'on-surface': '#14213D',
+        'surface-container-low': '#F9FAFB',
+        'surface-container': '#F1F2F9',
+        'surface-container-high': '#E2E2EA',
+        'on-surface-variant': '#45464D',
+        'outline': '#E2E2EA',
+        'outline-strong': '#C5C6CE',
+        'success': '#006B58',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F7F3',
+        'on-success-container': '#00382D',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF4E5',
+        'on-warning-container': '#4D2B00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Focused Single-Column Container (max 560px) -->
+  <div class="flex-1 w-full max-w-[560px] mx-auto px-lg py-xl flex flex-col justify-between gap-xl">
+
+    <div class="flex flex-col gap-xl">
+      <!-- Business Identity Header -->
+      <header class="rounded-xl bg-surface border border-outline p-xl flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-12 h-12 rounded-full bg-primary-navy text-white font-headline text-title-md flex items-center justify-center shrink-0">KS</span>
+            <div>
+              <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+                Kloof Street Grooming
+              </h1>
+              <p class="font-body text-body-sm text-on-surface-variant text-balance">88 Kloof St, Gardens · Cape Town</p>
+            </div>
+          </div>
+          <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Open</span>
+        </div>
+
+        <!-- Step Progress Indicator -->
+        <nav aria-label="Booking progress" class="grid grid-cols-3 gap-xs pt-md border-t border-outline">
+          <button type="button" data-step-nav="1" aria-current="step" class="py-xs px-sm rounded-full bg-primary-container text-on-primary-container font-label text-label-sm text-center">
+            1. Service
+          </button>
+          <button type="button" data-step-nav="2" class="py-xs px-sm rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm text-center">
+            2. Time
+          </button>
+          <button type="button" data-step-nav="3" class="py-xs px-sm rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm text-center">
+            3. Details
+          </button>
+        </nav>
+      </header>
+
+      <!-- STEP 1: Select Service -->
+      <main id="step-1" class="flex flex-col gap-lg">
+        <div class="flex items-baseline justify-between gap-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Choose a service</h2>
+          <span class="font-label text-label-sm text-on-surface-variant">No account needed</span>
+        </div>
+
+        <div class="flex flex-col gap-sm" role="radiogroup" aria-label="Available services">
+          <!-- Service 1 (Selected) -->
+          <button type="button" role="radio" aria-checked="true" data-service-option data-service-name="Signature Fade &amp; Beard" data-service-meta="45 min · R350" class="w-full text-left rounded-xl bg-surface border-2 border-primary p-lg flex items-center justify-between gap-md transition-colors duration-state-change">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface">Signature Fade &amp; Beard</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Skin or taper fade with hot towel sculpt</span>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-headline text-title-md text-on-surface tabular-nums">R350</p>
+              <p class="font-label text-label-sm text-on-surface-variant tabular-nums">45 min</p>
+            </div>
+          </button>
+
+          <!-- Service 2 -->
+          <button type="button" role="radio" aria-checked="false" data-service-option data-service-name="Cut &amp; Styling" data-service-meta="60 min · R450" class="w-full text-left rounded-xl bg-surface border border-outline p-lg flex items-center justify-between gap-md transition-colors duration-state-change hover:border-outline-strong">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface">Cut &amp; Styling</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Scissor cut, wash, and blow-dry finish</span>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-headline text-title-md text-on-surface tabular-nums">R450</p>
+              <p class="font-label text-label-sm text-on-surface-variant tabular-nums">60 min</p>
+            </div>
+          </button>
+
+          <!-- Service 3 -->
+          <button type="button" role="radio" aria-checked="false" data-service-option data-service-name="Gel Manicure" data-service-meta="45 min · R320" class="w-full text-left rounded-xl bg-surface border border-outline p-lg flex items-center justify-between gap-md transition-colors duration-state-change hover:border-outline-strong">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface">Gel Manicure</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Cuticle care, shaping, and gel polish</span>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-headline text-title-md text-on-surface tabular-nums">R320</p>
+              <p class="font-label text-label-sm text-on-surface-variant tabular-nums">45 min</p>
+            </div>
+          </button>
+
+          <!-- Service 4 -->
+          <button type="button" role="radio" aria-checked="false" data-service-option data-service-name="Beard Trim &amp; Hot Towel" data-service-meta="30 min · R220" class="w-full text-left rounded-xl bg-surface border border-outline p-lg flex items-center justify-between gap-md transition-colors duration-state-change hover:border-outline-strong">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface">Beard Trim &amp; Hot Towel</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Beard shaping and essential-oil towel</span>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-headline text-title-md text-on-surface tabular-nums">R220</p>
+              <p class="font-label text-label-sm text-on-surface-variant tabular-nums">30 min</p>
+            </div>
+          </button>
+
+          <!-- Service 5 -->
+          <button type="button" role="radio" aria-checked="false" data-service-option data-service-name="Deep Tissue Massage" data-service-meta="60 min · R550" class="w-full text-left rounded-xl bg-surface border border-outline p-lg flex items-center justify-between gap-md transition-colors duration-state-change hover:border-outline-strong">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface">Deep Tissue Massage</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Upper-back, neck, and shoulder release</span>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-headline text-title-md text-on-surface tabular-nums">R550</p>
+              <p class="font-label text-label-sm text-on-surface-variant tabular-nums">60 min</p>
+            </div>
+          </button>
+        </div>
+
+        <button id="to-step-2" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-md px-xl rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_6px_18px_-4px_rgba(91,88,235,0.4)] transition-colors duration-state-change hover:opacity-90">
+          <span data-design-text-token="label-lg">Continue to Date &amp; Time</span>
+        </button>
+      </main>
+
+      <!-- STEP 2: Pick Date & Time -->
+      <section id="step-2" hidden class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <button type="button" id="back-to-1" class="inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Services</span>
+          </button>
+          <span id="step2-service-pill" class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+            Signature Fade &amp; Beard · R350
+          </span>
+        </div>
+
+        <div class="rounded-xl bg-surface border border-outline p-xl flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <h2 class="font-title text-title-md text-on-surface">Select a day</h2>
+            <div class="grid grid-cols-4 gap-xs">
+              <button type="button" data-date-btn data-date-label="Tue, 15 Dec" class="py-sm px-xs rounded-lg border-2 border-primary bg-primary-container text-on-primary-container flex flex-col items-center">
+                <span class="font-label text-label-sm">Tue</span>
+                <span class="font-title text-title-md tabular-nums">15 Dec</span>
+              </button>
+              <button type="button" data-date-btn data-date-label="Thu, 17 Dec" class="py-sm px-xs rounded-lg border border-outline bg-surface-container-low text-on-surface flex flex-col items-center hover:border-outline-strong">
+                <span class="font-label text-label-sm text-on-surface-variant">Thu</span>
+                <span class="font-title text-title-md tabular-nums">17 Dec</span>
+              </button>
+              <button type="button" data-date-btn data-date-label="Fri, 18 Dec" class="py-sm px-xs rounded-lg border border-outline bg-surface-container-low text-on-surface flex flex-col items-center hover:border-outline-strong">
+                <span class="font-label text-label-sm text-on-surface-variant">Fri</span>
+                <span class="font-title text-title-md tabular-nums">18 Dec</span>
+              </button>
+              <button type="button" data-date-btn data-date-label="Sat, 19 Dec" class="py-sm px-xs rounded-lg border border-outline bg-surface-container-low text-on-surface flex flex-col items-center hover:border-outline-strong">
+                <span class="font-label text-label-sm text-on-surface-variant">Sat</span>
+                <span class="font-title text-title-md tabular-nums">19 Dec</span>
+              </button>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Wed, 16 Dec is closed (Day of Reconciliation).</p>
+          </div>
+
+          <div class="flex flex-col gap-sm pt-md border-t border-outline">
+            <h2 class="font-title text-title-md text-on-surface">Available times (SAST)</h2>
+            <div class="grid grid-cols-3 gap-sm">
+              <button type="button" data-time-btn class="py-sm px-md rounded-lg border border-outline bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums hover:border-outline-strong">09:00</button>
+              <button type="button" data-time-btn class="py-sm px-md rounded-lg border-2 border-primary bg-primary-container font-mono text-mono-sm text-on-primary-container tabular-nums">10:30</button>
+              <button type="button" data-time-btn class="py-sm px-md rounded-lg border border-outline bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums hover:border-outline-strong">11:30</button>
+              <button type="button" data-time-btn class="py-sm px-md rounded-lg border border-outline bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums hover:border-outline-strong">14:00</button>
+              <button type="button" data-time-btn class="py-sm px-md rounded-lg border border-outline bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums hover:border-outline-strong">14:30</button>
+              <button type="button" data-time-btn class="py-sm px-md rounded-lg border border-outline bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums hover:border-outline-strong">15:30</button>
+              <button type="button" data-time-btn class="py-sm px-md rounded-lg border border-outline bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums hover:border-outline-strong">16:00</button>
+              <button type="button" data-time-btn class="py-sm px-md rounded-lg border border-outline bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums hover:border-outline-strong">16:30</button>
+              <button type="button" data-time-btn class="py-sm px-md rounded-lg border border-outline bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums hover:border-outline-strong">17:00</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="to-step-3" type="button" class="w-full py-md px-xl rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_6px_18px_-4px_rgba(91,88,235,0.4)] transition-colors duration-state-change hover:opacity-90">
+          Continue to Details
+        </button>
+      </section>
+
+      <!-- STEP 3: Customer Details & Confirm -->
+      <section id="step-3" hidden class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <button type="button" id="back-to-2" class="inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Date &amp; Time</span>
+          </button>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="rounded-xl bg-surface border border-outline p-lg flex items-center justify-between gap-md">
+          <div>
+            <p id="summary-service" class="font-title text-title-md text-on-surface">Signature Fade &amp; Beard</p>
+            <p id="summary-datetime" class="font-body text-body-sm text-on-surface-variant tabular-nums">Tue, 15 Dec · 10:30</p>
+          </div>
+          <span id="summary-price" class="font-headline text-title-lg text-primary tabular-nums">R350</span>
+        </div>
+
+        <form id="booking-form" class="rounded-xl bg-surface border border-outline p-xl flex flex-col gap-md">
+          <h2 class="font-title text-title-lg text-on-surface">Your details</h2>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Full name</span>
+            <input id="cust-name" type="text" required placeholder="e.g. Lindiwe Mokoena" class="rounded-md border border-outline bg-surface-container-low px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Mobile number (for SMS reminder)</span>
+            <input id="cust-phone" type="tel" required placeholder="+27 82 000 0000" class="rounded-md border border-outline bg-surface-container-low px-md py-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Notes (optional)</span>
+            <textarea rows="2" placeholder="Anything your barber should know?" class="rounded-md border border-outline bg-surface-container-low px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary"></textarea>
+          </label>
+
+          <button type="submit" class="mt-sm w-full py-md px-xl rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_6px_18px_-4px_rgba(91,88,235,0.4)] transition-colors duration-state-change hover:opacity-90">
+            Confirm Booking
+          </button>
+        </form>
+      </section>
+
+      <!-- STEP 4: Confirmation -->
+      <section id="step-4" hidden class="rounded-xl bg-surface border border-outline p-2xl text-center flex flex-col items-center gap-lg">
+        <span class="w-14 h-14 rounded-full bg-success-container text-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface">You&#39;re booked!</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            We&#39;ve sent a confirmation SMS with your appointment details.
+          </p>
+        </div>
+        <div class="w-full rounded-lg bg-surface-container-low border border-outline p-lg text-left flex flex-col gap-xs">
+          <p id="conf-service" class="font-title text-title-md text-on-surface">Signature Fade &amp; Beard · R350</p>
+          <p id="conf-datetime" class="font-body text-body-sm text-on-surface-variant tabular-nums">Tue, 15 Dec · 10:30 (SAST)</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Kloof Street Grooming · 88 Kloof St, Cape Town</p>
+        </div>
+        <button id="book-another" type="button" class="w-full py-sm px-xl rounded-full border border-outline-strong font-label text-label-lg text-on-surface hover:bg-surface-container-low">
+          Book Another Appointment
+        </button>
+      </section>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer class="flex items-center justify-center gap-sm pt-md">
+      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-navy text-white">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <ellipse cx="14.2" cy="8.2" rx="5.2" ry="2.5" transform="rotate(38 14.2 8.2)" fill="#FFFFFF"></ellipse>
+          <ellipse cx="12" cy="16.5" rx="7.5" ry="3.7" fill="#FFFFFF"></ellipse>
+        </svg>
+      </span>
+      <span class="font-label text-label-sm text-on-surface-variant">Powered by SchedBookr</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var selectedService = 'Signature Fade & Beard';
+      var selectedMeta = '45 min · R350';
+      var selectedPrice = 'R350';
+      var selectedDate = 'Tue, 15 Dec';
+      var selectedTime = '10:30';
+
+      var steps = {
+        1: document.getElementById('step-1'),
+        2: document.getElementById('step-2'),
+        3: document.getElementById('step-3'),
+        4: document.getElementById('step-4')
+      };
+
+      function showStep(n) {
+        [1, 2, 3, 4].forEach(function (i) {
+          if (steps[i]) {
+            if (i === n) steps[i].removeAttribute('hidden');
+            else steps[i].setAttribute('hidden', '');
+          }
+        });
+        document.querySelectorAll('[data-step-nav]').forEach(function (btn) {
+          var stepNum = parseInt(btn.getAttribute('data-step-nav'), 10);
+          var active = stepNum === n || (n === 4 && stepNum === 3);
+          btn.className = active
+            ? 'py-xs px-sm rounded-full bg-primary-container text-on-primary-container font-label text-label-sm text-center'
+            : 'py-xs px-sm rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm text-center';
+        });
+
+        var pill = document.getElementById('step2-service-pill');
+        if (pill) pill.textContent = selectedService + ' · ' + selectedPrice;
+        var sumSvc = document.getElementById('summary-service');
+        var sumDt = document.getElementById('summary-datetime');
+        var sumPrice = document.getElementById('summary-price');
+        if (sumSvc) sumSvc.textContent = selectedService;
+        if (sumDt) sumDt.textContent = selectedDate + ' · ' + selectedTime;
+        if (sumPrice) sumPrice.textContent = selectedPrice;
+      }
+
+      document.querySelectorAll('[data-service-option]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedService = btn.getAttribute('data-service-name');
+          selectedMeta = btn.getAttribute('data-service-meta');
+          selectedPrice = selectedMeta.split('·')[1].trim();
+          document.querySelectorAll('[data-service-option]').forEach(function (b) {
+            var isSel = b === btn;
+            b.setAttribute('aria-checked', isSel ? 'true' : 'false');
+            b.className = isSel
+              ? 'w-full text-left rounded-xl bg-surface border-2 border-primary p-lg flex items-center justify-between gap-md transition-colors duration-state-change'
+              : 'w-full text-left rounded-xl bg-surface border border-outline p-lg flex items-center justify-between gap-md transition-colors duration-state-change hover:border-outline-strong';
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-date-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedDate = btn.getAttribute('data-date-label');
+          document.querySelectorAll('[data-date-btn]').forEach(function (b) {
+            var isSel = b === btn;
+            b.className = isSel
+              ? 'py-sm px-xs rounded-lg border-2 border-primary bg-primary-container text-on-primary-container flex flex-col items-center'
+              : 'py-sm px-xs rounded-lg border border-outline bg-surface-container-low text-on-surface flex flex-col items-center hover:border-outline-strong';
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-time-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedTime = btn.textContent.trim();
+          document.querySelectorAll('[data-time-btn]').forEach(function (b) {
+            var isSel = b === btn;
+            b.className = isSel
+              ? 'py-sm px-md rounded-lg border-2 border-primary bg-primary-container font-mono text-mono-sm text-on-primary-container tabular-nums'
+              : 'py-sm px-md rounded-lg border border-outline bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums hover:border-outline-strong';
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-step-nav]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showStep(parseInt(btn.getAttribute('data-step-nav'), 10));
+        });
+      });
+
+      document.getElementById('to-step-2').addEventListener('click', function () { showStep(2); });
+      document.getElementById('back-to-1').addEventListener('click', function () { showStep(1); });
+      document.getElementById('to-step-3').addEventListener('click', function () { showStep(3); });
+      document.getElementById('back-to-2').addEventListener('click', function () { showStep(2); });
+
+      document.getElementById('booking-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var confSvc = document.getElementById('conf-service');
+        var confDt = document.getElementById('conf-datetime');
+        if (confSvc) confSvc.textContent = selectedService + ' · ' + selectedPrice;
+        if (confDt) confDt.textContent = selectedDate + ' · ' + selectedTime + ' (SAST)';
+        showStep(4);
+      });
+
+      document.getElementById('book-another').addEventListener('click', function () { showStep(1); });
+    })();
+  </script>
+
+
+</body></html>

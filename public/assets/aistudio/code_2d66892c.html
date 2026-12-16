@@ -1,0 +1,606 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchedBookr — Availability</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#14213D',
+        'emerald': '#16A085',
+        'emerald-deep': '#006B58',
+        'lavender': '#A5A4FA',
+        'soft-blue': '#80E5FF',
+        'pale-lavender': '#F1F2F9',
+        'off-white': '#F9FAFB',
+        'white': '#FFFFFF',
+        'charcoal': '#263238',
+        'primary': '#5B58EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#0D1B36',
+        'accent-cyan': '#0284C7',
+        'on-accent-cyan': '#131313',
+        'secondary': '#006B58',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6F7F3',
+        'on-secondary-container': '#00382D',
+        'tertiary': '#5655A5',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F1F2F9',
+        'on-tertiary-container': '#272574',
+        'surface': '#FFFFFF',
+        'on-surface': '#14213D',
+        'surface-container-low': '#F9FAFB',
+        'surface-container': '#F1F2F9',
+        'surface-container-high': '#E2E2EA',
+        'on-surface-variant': '#45464D',
+        'outline': '#E2E2EA',
+        'outline-strong': '#C5C6CE',
+        'success': '#006B58',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F7F3',
+        'on-success-container': '#00382D',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF4E5',
+        'on-warning-container': '#4D2B00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Persistent Left Sidebar (240px) -->
+  <aside class="hidden lg:flex lg:w-[240px] lg:shrink-0 flex-col justify-between bg-surface border-r border-outline p-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-2xl">
+      <!-- Brand Logo -->
+      <a href="../marketing-landing/SchedBookrLanding.html" class="inline-flex items-center gap-sm px-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-navy text-white shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <ellipse cx="14.2" cy="8.2" rx="5.2" ry="2.5" transform="rotate(38 14.2 8.2)" fill="#FFFFFF"></ellipse>
+            <ellipse cx="12" cy="16.5" rx="7.5" ry="3.7" fill="#FFFFFF"></ellipse>
+          </svg>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">SchedBookr</span>
+      </a>
+
+      <!-- Primary Sidebar Nav -->
+      <nav aria-label="Dashboard" class="flex flex-col gap-xs">
+        <a href="../dashboard-overview/SchedBookrDashboardOverview.html" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
+          <span class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </span>
+        </a>
+        <a href="../appointments/SchedBookrAppointments.html" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
+          <span class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            <span>Appointments</span>
+          </span>
+          <span class="px-sm py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-sm tabular-nums">6</span>
+        </a>
+        <a href="../services/SchedBookrServices.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">design_services</span>
+          <span>Services</span>
+        </a>
+        <a href="#availability" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">schedule</span>
+          <span>Availability</span>
+        </a>
+        <a href="#booking-page" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">language</span>
+          <span>Booking Page</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Business Link Card -->
+    <div class="rounded-lg bg-surface-container-low border border-outline p-md flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-xs">
+        <span class="font-label text-label-sm text-on-surface-variant">Your booking link</span>
+        <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+      </div>
+      <span class="font-mono text-mono-sm text-on-surface truncate">schedbookr.com/kloofstreet</span>
+      <button type="button" data-copy-link class="w-full py-xs px-sm rounded-full bg-surface border border-outline-strong font-label text-label-sm text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+        Copy link
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Sidebar Drawer -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+    <div id="drawer-backdrop" class="fixed inset-0 bg-primary-navy/30"></div>
+    <aside class="relative z-10 w-[260px] bg-surface border-r border-outline p-lg flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-navy text-white">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <ellipse cx="14.2" cy="8.2" rx="5.2" ry="2.5" transform="rotate(38 14.2 8.2)" fill="#FFFFFF"></ellipse>
+                <ellipse cx="12" cy="16.5" rx="7.5" ry="3.7" fill="#FFFFFF"></ellipse>
+              </svg>
+            </span>
+            <span class="font-headline text-title-md text-on-surface">SchedBookr</span>
+          </span>
+          <button id="drawer-close" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded-full border border-outline flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Mobile Dashboard" class="flex flex-col gap-xs">
+          <a href="../dashboard-overview/SchedBookrDashboardOverview.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../appointments/SchedBookrAppointments.html" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+              <span>Appointments</span>
+            </span>
+            <span class="px-sm py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="../services/SchedBookrServices.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">design_services</span>
+            <span>Services</span>
+          </a>
+          <a href="#availability" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">schedule</span>
+            <span>Availability</span>
+          </a>
+          <a href="#booking-page" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">language</span>
+            <span>Booking Page</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Workspace Column -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Navigation Bar with Profile Menu -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-lg lg:px-2xl h-[68px] flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <button id="drawer-open" type="button" aria-label="Open dashboard menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low border border-outline text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-sm">
+          <span class="font-title text-title-md text-on-surface">Availability</span>
+          <span class="hidden sm:inline-block text-outline-strong" aria-hidden="true">·</span>
+          <span class="hidden sm:inline-block font-body text-body-sm text-on-surface-variant">Kloof Street Grooming (Cape Town)</span>
+        </div>
+      </div>
+
+      <!-- Profile Menu -->
+      <div class="relative">
+        <button id="profile-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-sm px-sm py-xs rounded-full border border-outline bg-surface hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="w-8 h-8 rounded-full bg-primary-navy text-white font-label text-label-sm flex items-center justify-center shrink-0">TM</span>
+          <span class="hidden sm:inline font-label text-label-md text-on-surface">Thabo Mokoena</span>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+        <div id="profile-menu" hidden class="absolute right-0 mt-sm w-52 rounded-lg bg-surface border border-outline shadow-[0_16px_40px_-12px_rgba(20,33,61,0.12)] p-xs z-40">
+          <div class="px-md py-sm border-b border-outline">
+            <p class="font-label text-label-md text-on-surface">Thabo Mokoena</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">thabo@kloofstreetgrooming.co.za</p>
+          </div>
+          <a href="#settings" class="block px-md py-sm rounded-sm font-body text-body-sm text-on-surface hover:bg-surface-container-low">Account settings</a>
+          <a href="../auth-login/SchedBookrAuth.html" class="block px-md py-sm rounded-sm font-body text-body-sm text-error hover:bg-error-container">Sign out</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Availability Content -->
+    <main class="flex-1 p-lg lg:p-2xl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+
+      <!-- Page Header & Save Action -->
+      <section class="flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <p class="font-label text-label-sm text-on-surface-variant">Africa/Johannesburg (SAST, UTC+2) · Cape Town, ZA</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-md text-on-surface">
+            Availability
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-copy-link class="inline-flex items-center justify-center gap-sm px-xl py-sm rounded-full bg-surface text-on-surface border border-outline-strong font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-lg">Copy Booking Link</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="save-schedule-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_6px_18px_-4px_rgba(91,88,235,0.4)] transition-colors duration-state-change hover:opacity-90">
+            <span data-design-text-token="label-lg">Save Schedule</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Weekly Schedule & Rules Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left 8 Cols: Weekly Working Hours -->
+        <article class="lg:col-span-8 rounded-xl bg-surface border border-outline overflow-hidden">
+          <header class="px-xl py-lg border-b border-outline flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Weekly working hours</h2>
+              <p class="font-body text-body-sm text-on-surface-variant text-balance">Customers can only book open slots within these hours.</p>
+            </div>
+            <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">6 days open</span>
+          </header>
+
+          <div class="divide-y divide-outline">
+            <!-- Monday -->
+            <div class="px-xl py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-day-row>
+              <div class="flex items-center gap-md w-36 shrink-0">
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle Monday availability" data-day-toggle class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-white shadow-sm"></span>
+                </button>
+                <span class="font-title text-title-md text-on-surface">Monday</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm" data-day-hours>
+                <input type="time" aria-label="Monday start time" value="08:30" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">to</span>
+                <input type="time" aria-label="Monday end time" value="17:30" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm tabular-nums">Break 13:00–13:30</span>
+              </div>
+              <span hidden data-day-closed class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Unavailable</span>
+            </div>
+
+            <!-- Tuesday -->
+            <div class="px-xl py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-day-row>
+              <div class="flex items-center gap-md w-36 shrink-0">
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle Tuesday availability" data-day-toggle class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-white shadow-sm"></span>
+                </button>
+                <span class="font-title text-title-md text-on-surface">Tuesday</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm" data-day-hours>
+                <input type="time" aria-label="Tuesday start time" value="08:30" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">to</span>
+                <input type="time" aria-label="Tuesday end time" value="17:30" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm tabular-nums">Break 13:00–13:30</span>
+              </div>
+              <span hidden data-day-closed class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Unavailable</span>
+            </div>
+
+            <!-- Wednesday -->
+            <div class="px-xl py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-day-row>
+              <div class="flex items-center gap-md w-36 shrink-0">
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle Wednesday availability" data-day-toggle class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-white shadow-sm"></span>
+                </button>
+                <span class="font-title text-title-md text-on-surface">Wednesday</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm" data-day-hours>
+                <input type="time" aria-label="Wednesday start time" value="08:30" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">to</span>
+                <input type="time" aria-label="Wednesday end time" value="17:30" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm tabular-nums">Break 13:00–13:30</span>
+              </div>
+              <span hidden data-day-closed class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Unavailable</span>
+            </div>
+
+            <!-- Thursday -->
+            <div class="px-xl py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-day-row>
+              <div class="flex items-center gap-md w-36 shrink-0">
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle Thursday availability" data-day-toggle class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-white shadow-sm"></span>
+                </button>
+                <span class="font-title text-title-md text-on-surface">Thursday</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm" data-day-hours>
+                <input type="time" aria-label="Thursday start time" value="08:30" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">to</span>
+                <input type="time" aria-label="Thursday end time" value="18:00" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm tabular-nums">Break 13:00–13:30</span>
+              </div>
+              <span hidden data-day-closed class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Unavailable</span>
+            </div>
+
+            <!-- Friday -->
+            <div class="px-xl py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-day-row>
+              <div class="flex items-center gap-md w-36 shrink-0">
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle Friday availability" data-day-toggle class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-white shadow-sm"></span>
+                </button>
+                <span class="font-title text-title-md text-on-surface">Friday</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm" data-day-hours>
+                <input type="time" aria-label="Friday start time" value="08:30" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">to</span>
+                <input type="time" aria-label="Friday end time" value="18:00" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm tabular-nums">Break 13:00–13:30</span>
+              </div>
+              <span hidden data-day-closed class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Unavailable</span>
+            </div>
+
+            <!-- Saturday -->
+            <div class="px-xl py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-day-row>
+              <div class="flex items-center gap-md w-36 shrink-0">
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle Saturday availability" data-day-toggle class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-white shadow-sm"></span>
+                </button>
+                <span class="font-title text-title-md text-on-surface">Saturday</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm" data-day-hours>
+                <input type="time" aria-label="Saturday start time" value="09:00" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">to</span>
+                <input type="time" aria-label="Saturday end time" value="14:00" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+              </div>
+              <span hidden data-day-closed class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Unavailable</span>
+            </div>
+
+            <!-- Sunday (Closed) -->
+            <div class="px-xl py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-day-row>
+              <div class="flex items-center gap-md w-36 shrink-0">
+                <button type="button" role="switch" aria-checked="false" aria-label="Toggle Sunday availability" data-day-toggle class="w-11 h-6 rounded-full bg-surface-container-high p-0.5 flex items-center justify-start transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-white shadow-sm"></span>
+                </button>
+                <span class="font-title text-title-md text-on-surface">Sunday</span>
+              </div>
+              <div hidden class="flex flex-wrap items-center gap-sm" data-day-hours>
+                <input type="time" aria-label="Sunday start time" value="09:00" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">to</span>
+                <input type="time" aria-label="Sunday end time" value="13:00" class="rounded-md border border-outline bg-surface-container-low px-sm py-xs font-mono text-mono-sm text-on-surface tabular-nums">
+              </div>
+              <span data-day-closed class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Unavailable</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 4 Cols: Booking Rules & Blocked Dates -->
+        <div class="lg:col-span-4 flex flex-col gap-xl">
+
+          <!-- Booking Rules Card -->
+          <article class="rounded-xl bg-surface border border-outline p-xl flex flex-col gap-lg">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Booking rules</h2>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Slot interval</span>
+              <select class="rounded-md border border-outline bg-surface-container-low px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option>15 minutes</option>
+                <option selected>30 minutes</option>
+                <option>45 minutes</option>
+                <option>60 minutes</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Buffer between appointments</span>
+              <select class="rounded-md border border-outline bg-surface-container-low px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option>No buffer</option>
+                <option>5 minutes</option>
+                <option selected>10 minutes</option>
+                <option>15 minutes</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Minimum notice</span>
+              <select class="rounded-md border border-outline bg-surface-container-low px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option>1 hour before</option>
+                <option selected>2 hours before</option>
+                <option>Same day</option>
+                <option>24 hours before</option>
+              </select>
+            </label>
+          </article>
+
+          <!-- Blocked Dates / Public Holidays -->
+          <article class="rounded-xl bg-surface border border-outline overflow-hidden">
+            <header class="px-xl py-lg border-b border-outline flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Blocked dates</h2>
+              <button id="add-blocked-btn" type="button" class="font-label text-label-md text-primary hover:underline">+ Block date</button>
+            </header>
+
+            <div id="blocked-list" class="divide-y divide-outline">
+              <div class="px-xl py-md flex items-center justify-between gap-md" data-blocked-item>
+                <div>
+                  <p class="font-title text-title-md text-on-surface tabular-nums">Wed, 16 Dec 2026</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Day of Reconciliation · Closed</p>
+                </div>
+                <button type="button" data-remove-blocked aria-label="Remove blocked date 16 Dec" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+
+              <div class="px-xl py-md flex items-center justify-between gap-md" data-blocked-item>
+                <div>
+                  <p class="font-title text-title-md text-on-surface tabular-nums">Fri, 25 Dec 2026</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Christmas Day · Closed</p>
+                </div>
+                <button type="button" data-remove-blocked aria-label="Remove blocked date 25 Dec" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+
+              <div class="px-xl py-md flex items-center justify-between gap-md" data-blocked-item>
+                <div>
+                  <p class="font-title text-title-md text-on-surface tabular-nums">Fri, 01 Jan 2027</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">New Year&#39;s Day · Closed</p>
+                </div>
+                <button type="button" data-remove-blocked aria-label="Remove blocked date 1 Jan" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('drawer-open');
+      var closeBtn = document.getElementById('drawer-close');
+      var backdrop = document.getElementById('drawer-backdrop');
+      var drawer = document.getElementById('mobile-drawer');
+
+      function setDrawer(open) {
+        if (!drawer) return;
+        if (open) drawer.removeAttribute('hidden');
+        else drawer.setAttribute('hidden', '');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileMenu = document.getElementById('profile-menu');
+      if (profileBtn && profileMenu) {
+        profileBtn.addEventListener('click', function () {
+          var isHidden = profileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            profileMenu.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileMenu.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-day-toggle]').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          var row = toggle.closest('[data-day-row]');
+          var hours = row ? row.querySelector('[data-day-hours]') : null;
+          var closed = row ? row.querySelector('[data-day-closed]') : null;
+          var isOn = toggle.getAttribute('aria-checked') === 'true';
+
+          if (isOn) {
+            toggle.setAttribute('aria-checked', 'false');
+            toggle.className = 'w-11 h-6 rounded-full bg-surface-container-high p-0.5 flex items-center justify-start transition-colors duration-state-change';
+            if (hours) hours.setAttribute('hidden', '');
+            if (closed) closed.removeAttribute('hidden');
+          } else {
+            toggle.setAttribute('aria-checked', 'true');
+            toggle.className = 'w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change';
+            if (hours) hours.removeAttribute('hidden');
+            if (closed) closed.setAttribute('hidden', '');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-remove-blocked]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('[data-blocked-item]');
+          if (item) item.remove();
+        });
+      });
+
+      var saveBtn = document.getElementById('save-schedule-btn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function () {
+          var labelSpan = saveBtn.querySelector('[data-design-text-token]') || saveBtn;
+          var prev = labelSpan.textContent;
+          labelSpan.textContent = 'Schedule Saved';
+          setTimeout(function () { labelSpan.textContent = prev; }, 1600);
+        });
+      }
+
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var labelSpan = btn.querySelector('[data-design-text-token]') || btn;
+          var prev = labelSpan.textContent;
+          labelSpan.textContent = 'Copied';
+          setTimeout(function () { labelSpan.textContent = prev; }, 1600);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
